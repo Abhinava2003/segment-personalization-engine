@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Segment AI | Intelligent Customer Segmentation</title>
+
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16x16.png">
+<link rel="manifest" href="assets/favicon/site.webmanifest">
+<link rel="shortcut icon" href="assets/favicon/favicon.ico">
+
+<!-- Tailwind CSS (Browser build) -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<!-- Inter font -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- ============================================================
+     TOP NAV
+     ============================================================ -->
+<header class="relative z-10 border-b" style="border-color: var(--border);">
+  <div class="max-w-[1400px] mx-auto px-6 py-4 flex items-center justify-between gap-4">
+    <!-- Logo + Title -->
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl flex items-center justify-center shadow-md"
+           style="background: linear-gradient(135deg, #6366f1, #ec4899);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/>
+          <path d="M13 13l6 6"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg font-bold tracking-tight">Segment</h1>
+          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md mono"
+                style="background: var(--bg-soft); color: var(--text-muted);">AC</span>
+        </div>
+        <p class="text-xs" style="color: var(--text-muted);">Ecommerce Personalization Rules Engine</p>
+      </div>
+    </div>
+
+    <!-- Nav Actions -->
+    <div class="flex items-center gap-3">
+      <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs"
+           style="background: var(--bg-soft); color: var(--text-soft);">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        Engine online
+      </div>
+
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+        <svg id="iconSun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+        <svg id="iconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <!-- User avatar -->
+      <button class="flex items-center gap-2 pl-1 pr-3 py-1 rounded-full border"
+              style="border-color: var(--border); background: var(--panel);">
+        <div class="w-7 h-7 rounded-full flex items-center justify-center text-white font-bold text-xs"
+             style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">MK</div>
+        <span class="hidden sm:inline text-sm font-medium">Maya K.</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main class="relative z-10 max-w-[1400px] mx-auto px-6 py-8">
+
+  <!-- Hero strip -->
+  <div class="mb-8 fade-in">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium mb-3"
+         style="background: rgba(99,102,241,0.12); color: var(--accent); border: 1px solid rgba(99,102,241,0.25);">
+      <span class="w-1.5 h-1.5 rounded-full" style="background: var(--accent);"></span>
+      Real-time session classifier
+    </div>
+    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight leading-[1.1]">
+      Transform Customer Events into
+      <span style="background: linear-gradient(135deg, var(--accent), var(--accent-3)); -webkit-background-clip: text; background-clip: text; color: transparent;">
+        Intelligent Shopping Insights
+      </span>
+    </h2>
+    <p class="mt-3 max-w-2xl text-sm md:text-base" style="color: var(--text-soft);">
+      Analyze customer event streams in real time to classify shopping behavior, generate AI-powered explanations, estimate confidence scores, and recommend personalized actions that improve customer engagement.
+    </p>
+  </div>
+
+  <!-- Two-column layout -->
+  <div class="two-col grid gap-6" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);">
+
+    <!-- ====================== LEFT PANEL ====================== -->
+    <section class="flex flex-col gap-6">
+
+      <!-- Event Stream -->
+      <div class="glass p-6 fade-in">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold">Customer Event Stream</h3>
+            <p class="text-xs mt-0.5" style="color: var(--text-muted);">Edit JSON or simulate events below</p>
+          </div>
+          <span id="eventCount" class="mono text-xs px-2 py-1 rounded-md"
+                style="background: var(--bg-soft); color: var(--text-muted);">0 events</span>
+        </div>
+
+        <textarea id="eventStream" class="code-area" spellcheck="false"></textarea>
+
+        <!-- Actions -->
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button id="analyzeBtn" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+            Analyze Session
+          </button>
+          <button id="loadSampleBtn" class="btn btn-ghost">Load Sample</button>
+          <button id="resetBtn" class="btn btn-ghost">Reset</button>
+          <button id="exportBtn" class="btn btn-ghost">Export Analysis</button>
+        </div>
+
+        <!-- ==========================================================
+            SAMPLE CUSTOMER SESSIONS
+        ========================================================== -->
+
+        <div class="mt-6">
+
+            <div class="section-title mb-3">
+                Quick Sample Sessions
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+
+                <button class="sample-btn btn btn-ghost"
+                        data-sample="browser">
+                    👀 Browser
+                </button>
+
+                <button class="sample-btn btn btn-ghost"
+                        data-sample="comparer">
+                    ⚖️ Comparer
+                </button>
+
+                <button class="sample-btn btn btn-ghost"
+                        data-sample="discount">
+                    🏷 Discount Seeker
+                </button>
+
+                <button class="sample-btn btn btn-ghost"
+                        data-sample="abandoner">
+                    🛒 Cart Abandoner
+                </button>
+
+                <button class="sample-btn btn btn-ghost"
+                        data-sample="loyal">
+                    ⭐ Loyal Customer
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Live event list -->
+        <div class="mt-5">
+          <div class="section-title mb-2">Live stream</div>
+          <div id="eventList" class="event-list"></div>
+        </div>
+      </div>
+
+      <!-- Event Simulator -->
+      <div class="glass p-6 fade-in">
+        <div class="flex items-center justify-between mb-3">
+          <div>
+            <h3 class="text-base font-bold">Event Simulator</h3>
+            <p class="text-xs mt-0.5" style="color: var(--text-muted);">Click to emit events in real time</p>
+          </div>
+          <span class="mono text-xs px-2 py-1 rounded-md"
+                style="background: rgba(16,185,129,0.15); color: var(--success);">LIVE</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <button class="sim-btn" data-event="view_product"    style="color: #6366f1;"><span class="dot"></span>+ View Product</button>
+          <button class="sim-btn" data-event="compare_products" style="color: #8b5cf6;"><span class="dot"></span>+ Compare</button>
+          <button class="sim-btn" data-event="apply_coupon"    style="color: #f59e0b;"><span class="dot"></span>+ Apply Coupon</button>
+          <button class="sim-btn" data-event="add_to_cart"     style="color: #10b981;"><span class="dot"></span>+ Add To Cart</button>
+          <button class="sim-btn" data-event="remove_from_cart" style="color: #ef4444;"><span class="dot"></span>+ Remove Cart</button>
+          <button class="sim-btn" data-event="purchase"        style="color: #ec4899;"><span class="dot"></span>+ Purchase</button>
+        </div>
+      </div>
+
+      <!-- Quick stats -->
+      <div class="glass p-6 fade-in">
+        <div class="section-title mb-3">Session signals</div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="stat-tile"><div id="statViews"      class="v">0</div><div class="k">Product views</div></div>
+          <div class="stat-tile"><div id="statCompares"   class="v">0</div><div class="k">Comparisons</div></div>
+          <div class="stat-tile"><div id="statCoupons"    class="v">0</div><div class="k">Coupons</div></div>
+          <div class="stat-tile"><div id="statCart"       class="v">0</div><div class="k">Cart actions</div></div>
+          <div class="stat-tile"><div id="statPurchases"  class="v">0</div><div class="k">Purchases</div></div>
+          <div class="stat-tile"><div id="statTotal"      class="v">0</div><div class="k">Total events</div></div>
+        </div>
+      </div>
+      <!-- ==========================================================
+          SESSION SUMMARY
+      ========================================================== -->
+
+      <div class="glass p-6 fade-in">
+
+          <div class="flex items-center justify-between mb-4">
+
+              <div>
+
+                  <h3 class="text-base font-bold">
+                      Session Summary
+                  </h3>
+
+                  <p class="text-xs mt-1"
+                    style="color:var(--text-muted);">
+
+                      Real-time session analytics
+
+                  </p>
+
+              </div>
+
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+
+              <div class="stat-tile">
+                  <div id="summaryEvents" class="v">0</div>
+                  <div class="k">Total Events</div>
+              </div>
+
+              <div class="stat-tile">
+                  <div id="summaryProducts" class="v">0</div>
+                  <div class="k">Unique Products</div>
+              </div>
+
+              <div class="stat-tile">
+                  <div id="summaryViews" class="v">0</div>
+                  <div class="k">Product Views</div>
+              </div>
+
+              <div class="stat-tile">
+                  <div id="summaryCart" class="v">0</div>
+                  <div class="k">Cart Actions</div>
+              </div>
+
+              <div class="stat-tile">
+                  <div id="summaryPurchases" class="v">0</div>
+                  <div class="k">Purchases</div>
+              </div>
+
+              <div class="stat-tile">
+                  <div id="summaryEngagement" class="v">0%</div>
+                  <div class="k">Engagement</div>
+              </div>
+
+          </div>
+
+      </div>
+
+      <!-- ==========================================================
+          RULES ENGINE EDITOR
+      ========================================================== -->
+
+      <div class="glass p-6 fade-in">
+
+          <div class="flex items-center justify-between mb-4">
+
+              <div>
+
+                  <h3 class="text-base font-bold">
+                      Rules Engine
+                  </h3>
+
+                  <p class="text-xs mt-1"
+                    style="color:var(--text-muted);">
+
+                      Customize segmentation thresholds
+
+                  </p>
+
+              </div>
+
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+
+              <div>
+
+                  <label class="text-xs font-semibold">
+                      Browser Views
+                  </label>
+
+                  <input
+                      id="ruleBrowserViews"
+                      type="number"
+                      min="1"
+                      class="code-area mt-2"
+                      style="min-height:55px;"
+                  >
+
+              </div>
+
+              <div>
+
+                  <label class="text-xs font-semibold">
+                      Comparison Threshold
+                  </label>
+
+                  <input
+                      id="ruleComparisons"
+                      type="number"
+                      min="1"
+                      class="code-area mt-2"
+                      style="min-height:55px;"
+                  >
+
+              </div>
+
+              <div>
+
+                  <label class="text-xs font-semibold">
+                      Coupon Threshold
+                  </label>
+
+                  <input
+                      id="ruleCoupons"
+                      type="number"
+                      min="1"
+                      class="code-area mt-2"
+                      style="min-height:55px;"
+                  >
+
+              </div>
+
+              <div>
+
+                  <label class="text-xs font-semibold">
+                      Purchase Threshold
+                  </label>
+
+                  <input
+                      id="rulePurchases"
+                      type="number"
+                      min="1"
+                      class="code-area mt-2"
+                      style="min-height:55px;"
+                  >
+
+              </div>
+
+          </div>
+
+          <div class="mt-5 flex gap-3">
+
+              <button
+                  id="saveRulesBtn"
+                  class="btn btn-primary">
+
+                  💾 Save Rules
+
+              </button>
+
+              <button
+                  id="resetRulesBtn"
+                  class="btn btn-ghost">
+
+                  Reset Defaults
+
+              </button>
+
+          </div>
+
+      </div>
+
+    </section>
+
+    <!-- ====================== RIGHT PANEL ====================== -->
+    <section class="flex flex-col gap-6">
+
+      <!-- Top row: State + Confidence -->
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+
+        <!-- State card -->
+        <div class="glass p-6 card-hover md:col-span-3 fade-in">
+          <div class="section-title mb-3">Customer State</div>
+          <div id="stateBadge" class="badge state-browser">
+            <span class="pulse"></span>
+            <span id="stateText">Awaiting analysis</span>
+          </div>
+          <p id="stateSub" class="mt-4 text-sm" style="color: var(--text-soft);">
+            Press <span class="mono font-semibold" style="color: var(--accent);">Analyze Session</span> to classify this shopper.
+          </p>
+
+          <!-- Mini meta -->
+          <div class="mt-5 flex flex-wrap gap-2 text-xs mono">
+            <span id="metaRule" class="px-2.5 py-1 rounded-md" style="background: var(--bg-soft); color: var(--text-muted);">rule: —</span>
+            <span id="metaSignals" class="px-2.5 py-1 rounded-md" style="background: var(--bg-soft); color: var(--text-muted);">signals: 0</span>
+            <span id="metaLatency" class="px-2.5 py-1 rounded-md" style="background: var(--bg-soft); color: var(--text-muted);">latency: —</span>
+          </div>
+        </div>
+
+        <!-- Confidence card -->
+        <div class="glass p-6 card-hover md:col-span-2 fade-in">
+          <div class="section-title mb-3">Confidence Score</div>
+          <div class="ring-wrap" id="ringWrap">
+            <svg width="170" height="170" viewBox="0 0 170 170">
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%"  stop-color="#6366f1"/>
+                  <stop offset="50%" stop-color="#a78bfa"/>
+                  <stop offset="100%" stop-color="#ec4899"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="85" cy="85" r="70" fill="none" stroke-width="12"/>
+              <circle id="ringFg" class="ring-fg" cx="85" cy="85" r="70" fill="none" stroke-width="12"
+                      stroke-dasharray="439.82" stroke-dashoffset="439.82"/>
+            </svg>
+            <div class="ring-label">
+              <div class="pct" id="pctText">0%</div>
+              <div class="lbl">confidence</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Evidence -->
+      <div class="glass p-6 card-hover fade-in">
+        <div class="flex items-center justify-between mb-3">
+          <div class="section-title">Evidence</div>
+          <span id="evCount" class="text-xs mono" style="color: var(--text-muted);">0 signals</span>
+        </div>
+        <div id="evidenceList" class="flex flex-wrap gap-2">
+          <span class="ev-tag" style="animation-delay: 0s;"><span class="check">•</span> No signals yet — analyze a session to begin</span>
+        </div>
+      </div>
+
+      <!-- Recommendation -->
+      <div class="glass p-6 card-hover fade-in">
+        <div class="section-title mb-3">Recommended Action</div>
+        <div class="rec-card">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                 style="background: linear-gradient(135deg, var(--accent), var(--accent-3));">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+            </div>
+            <div>
+              <div id="recTitle" class="font-bold text-lg">Awaiting classification</div>
+              <p id="recSub" class="text-sm mt-1" style="color: var(--text-soft);">
+                Run the engine to unlock a high-impact next-best action for this shopper.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Explanation -->
+      <div class="glass p-6 card-hover fade-in">
+        <div class="flex items-center justify-between mb-3">
+          <div class="section-title">AI Explanation</div>
+          <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md mono"
+                style="background: rgba(139,92,246,0.15); color: var(--accent-2);">AI Insights</span>
+        </div>
+        <div class="ai-bubble pl-8">
+          <span id="aiText">Once you analyze a session, Segment will generate a plain-English rationale explaining
+          why this shopper was placed into their segment, which signals were decisive, and what behavior
+          pattern was detected.</span>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="glass p-6 card-hover fade-in">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base font-bold">Event Distribution</h3>
+            <p class="text-xs mt-0.5" style="color: var(--text-muted);">Breakdown of this session's activity</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 items-center gap-6">
+          <div class="chart-wrap">
+            <canvas id="doughnut"></canvas>
+          </div>
+          <div id="legendList" class="flex flex-col gap-2"></div>
+        </div>
+      </div>
+
+      <!-- ==========================================================
+          CUSTOMER JOURNEY
+      ========================================================== -->
+
+      <div class="glass p-6 card-hover fade-in">
+
+          <div class="section-title mb-4">
+              Customer Journey
+          </div>
+
+          <div id="journeyTimeline"
+              class="space-y-3">
+
+              <div style="color:var(--text-muted);">
+                  Analyze a session to see the customer journey.
+              </div>
+
+          </div>
+
+      </div>
+
+    </section>
+  </div>
+
+  <footer class="mt-12 pb-8 text-center text-xs" style="color: var(--text-muted);">
+    Designed & Developed by <strong>Abhinava Chakraborty</strong><br>
+    Real-time Customer Segmentation & AI-Powered Personalization Engine<br>
+    © 2026 Abhinava Chakraborty • All Rights Reserved
+  </footer>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
